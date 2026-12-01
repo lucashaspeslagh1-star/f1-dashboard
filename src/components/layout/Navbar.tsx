@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { CalendarDays, Home, Menu, Radio, Trophy, Users, X, type LucideIcon } from 'lucide-react'
+import { CalendarDays, Home, Menu, Trophy, Users, X, type LucideIcon } from 'lucide-react'
 import Logo from './Logo'
 import SeasonSelect from '../ui/SeasonSelect'
 import { cn } from '../../lib/cn'
@@ -16,7 +16,6 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/season', label: 'Season', icon: CalendarDays },
   { to: '/standings', label: 'Standings', icon: Trophy },
   { to: '/drivers', label: 'Drivers', icon: Users },
-  { to: '/live', label: 'Live', icon: Radio },
 ]
 
 export default function Navbar() {

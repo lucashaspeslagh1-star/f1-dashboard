@@ -10,7 +10,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "isolatedModules": true,
-    "resolveJsonModule": true,
     "moduleDetection": "force",
     "allowImportingTsExtensions": true,
     "noEmit": true,

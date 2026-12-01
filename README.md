@@ -23,7 +23,6 @@ Other commands:
 | `npm run build`     | Checks types and creates an optimised version in `dist/` |
 | `npm run preview`   | Serves the `dist/` build locally                      |
 | `npm run typecheck` | Only checks the TypeScript code for errors            |
-| `npm run build:circuit spa` | Rebuilds a 3D circuit file from real data (see Live Race) |
 
 ## Technologies
 
@@ -33,36 +32,6 @@ Other commands:
 - **Tailwind CSS v4** – styling with utility classes (`bg-f1-red`, `rounded-xl`, …)
 - **React Router** – switches between pages without reloading
 - **Lucide** – icon set
-- **three.js + React Three Fiber + Drei** – the 3D Live Race page (only loaded when you open it)
-
-## Live Race (3D)
-
-The **Live** page shows Spa-Francorchamps in 3D with broadcast graphics: timing tower, race
-header (lap, race time, flag, DRS, weather), selected-driver panel with telemetry, race control
-feed, replay controls, camera modes (aerial, top-down, follow driver, follow leader, battle,
-corner presets) and graphics settings (High / Medium / Low, time of day, car size).
-
-| Mode | What it is |
-| ---- | ---------- |
-| **Historical replay** | Real OpenF1 data of a finished race/sprint: car GPS positions (smoothly interpolated), positions, gaps, tyres, pit stops, race control, weather, telemetry |
-| **Demo** | Simulated cars on the real circuit layout – always labelled *DEMO · SIMULATED* |
-| **Live** | Disabled: OpenF1 only provides real-time data to paying users |
-
-**What is real and what is approximated in 3D**
-
-- Real: track shape and elevation (GPS of a real lap), corners (MultiViewer), sectors,
-  DRS zones and pit lane (derived from real laps), all replay data.
-- Approximated: track width, kerbs, run-off, gravel, barriers, terrain, forests, grandstands and
-  buildings are generated from the track shape. Cars are generic Formula-style models in team
-  colours (no official car designs).
-
-**Adding another circuit:** add an entry in `scripts/build-circuit.mjs` (OpenF1 session key,
-MultiViewer circuit key, corner names, camera presets), run `npm run build:circuit <id>`, and
-register the JSON in `src/live/circuits/index.ts`.
-
-**Free API limits:** OpenF1 allows ~30 requests/minute. The app queues requests and streams
-car positions in 60-second chunks, so replays at up to 10× speed stay within the limit. Loading a
-replay downloads a few MB and takes 10–20 seconds.
 
 ## Where does the data come from?
 
@@ -117,14 +86,7 @@ src/
 │   ├── season/           Calendar cards, filters, results tables & tabs
 │   ├── standings/        Championship table & top-3 cards
 │   └── drivers/          Driver cards, photo, filters, career stats, season history
-├── live/                 Everything for the 3D Live Race page
-│   ├── circuits/         Circuit data (JSON) + CircuitModel (geometry & lookups)
-│   ├── engine/           ReplayEngine (OpenF1), DemoEngine (simulation), OpenF1 client
-│   ├── three/            3D scene: track, scenery, car model, cars, camera system
-│   ├── ui/               Broadcast overlays: header, timing tower, driver panel, controls
-│   └── settings.ts       Graphics presets + shared view state (camera mode, selection…)
-└── pages/                One file per page (Home, Season, RaceWeekend, Standings, Drivers, LiveRace)
-scripts/build-circuit.mjs Builds a circuit file from real OpenF1 + MultiViewer data
+└── pages/                One file per page (Home, Season, RaceWeekend, Standings, Drivers)
 ```
 
 **How data flows:** a page calls a hook such as `useSchedule(season)` → the hook calls
@@ -137,4 +99,3 @@ scripts/build-circuit.mjs Builds a circuit file from real OpenF1 + MultiViewer d
 - [x] Stage 2 – Season: full calendar + weekend detail pages
 - [x] Stage 3 – Standings: drivers' & constructors' championship
 - [x] Stage 4 – Drivers: profiles, career stats, search & filters
-- [x] Stage 5 – Live Race: 3D Spa-Francorchamps, historical replay + demo, broadcast overlay
