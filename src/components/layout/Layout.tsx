@@ -6,6 +6,8 @@ import Footer from './Footer'
 /** Page frame: navbar on top, the current page in the middle, footer at the bottom. */
 export default function Layout() {
   const { pathname } = useLocation()
+  // The 3D Live Race page uses (almost) the full screen width
+  const wide = pathname.startsWith('/live')
 
   // Scroll back to the top when you navigate to another page
   useEffect(() => {
@@ -15,7 +17,7 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <main className={`mx-auto w-full flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10 ${wide ? 'max-w-[1920px]' : 'max-w-7xl'}`}>
         {/* key={pathname} replays the fade-in animation on every page change */}
         <div key={pathname} className="animate-fade-up">
           <Outlet />
