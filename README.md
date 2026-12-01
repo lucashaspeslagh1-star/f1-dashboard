@@ -24,6 +24,22 @@ Other commands:
 | `npm run preview`   | Serves the `dist/` build locally                      |
 | `npm run typecheck` | Only checks the TypeScript code for errors            |
 
+## Online version & app (GitHub Pages)
+
+The site is published automatically on **GitHub Pages**: every `git push` to `main` runs
+`.github/workflows/deploy.yml`, which builds the site and puts it online at
+`https://<your-username>.github.io/<repository-name>/` (takes ~2 minutes).
+
+It is also an installable app (PWA – `public/manifest.webmanifest`, `public/sw.js`, icons in `public/icons/`):
+
+- **Laptop (Chrome / Edge):** open the site → click the *Install* icon in the address bar
+  (or menu → *Install F1 Dashboard*). It then opens in its own window from the Start menu.
+- **Android (Chrome):** menu ⋮ → *Add to Home screen* / *Install app*.
+- **iPhone (Safari):** Share → *Add to Home Screen*.
+
+The app always loads the newest version when online; without internet it shows the last
+loaded version (the F1 data itself still needs internet).
+
 ## Technologies
 
 - **React** – builds the UI out of reusable components
